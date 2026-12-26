@@ -33,7 +33,7 @@ export const PRIZES = [
   { id: "heart", tier: "rare", name: "Beating heart", line: `It beats in ${LANGUAGES} languages`, make: heart },
   { id: "aurora", tier: "rare", name: "Northern lights", line: "Even the sky says it", make: aurora },
   { id: "galaxy", tier: "epic", name: "Galaxy", line: "To the end of the galaxy and back", make: galaxy },
-  { id: "bouquet", tier: "epic", name: "Bouquet of roses", line: "For you", seen: "red roses in paper with “I love you” all over it, tied with a ribbon", make: bouquet },
+  { id: "bouquet", tier: "epic", name: "Bouquet of roses", line: "These roses never wilt", seen: "red roses in paper with “I love you” all over it, tied with a ribbon", make: bouquet },
   { id: "rose", tier: "epic", name: "Red rose", line: `“I love you” in ${LANGUAGES} languages`, make: rose },
   { id: "bear", tier: "legendary", name: "Stardust teddy", line: "A hug made of stars", make: bear },
 ];

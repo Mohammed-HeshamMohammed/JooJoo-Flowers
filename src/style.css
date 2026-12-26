@@ -33,19 +33,20 @@ svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColo
 #back { min-height: 46px; background: #1b1626b3; }
 .open #back { background: #fff; color: var(--plum); }
 
-#prize { position: fixed; left: calc(18px + env(safe-area-inset-left)); top: calc(16px + env(safe-area-inset-top)); text-shadow: 0 1px 10px #000a; }
+/* On the same dark ground as the buttons: some skies are bright. */
+#prize { box-sizing: border-box; position: fixed; left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); padding: 8px 18px 10px 16px; border-radius: 22px; background: #1b1626bf; }
 #tier { color: var(--tier); font-size: 15px; }
 #name { font-size: 24px; font-weight: 600; line-height: 1.15; }
 /* The scene behind it can be as bright as a sunset or a moon: it stands on a soft shadow. */
 #line {
-  position: fixed; inset: auto 0 calc(66px + env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100vw - 100px); margin: auto; padding: 24px 50px; text-align: center; pointer-events: none;
+  position: fixed; inset: auto 0 calc(66px + env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100vw - 100px); margin: auto; padding: 24px 50px; text-align: center; text-wrap: balance; pointer-events: none;
   font: italic 400 20px/1.4 Lora, Georgia, serif; text-shadow: 0 0 5px var(--night), 0 0 12px var(--night);
   background: radial-gradient(closest-side, #1b1626cc, #1b162699 55%, #1b162600);
 }
 
 /* Its own dark ground: the teddy's room is bright. */
 #controls { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); display: flex; align-items: center; border-radius: 22px; background: #4b3557d9; transition: opacity 0.4s, visibility 0.4s; }
-[data-mode="act"] #controls { background: #1b1626a6; }
+[data-mode="act"] #controls { background: #1b1626bf; }
 [data-mode="home"] :is(#pause, #replay) { display: none; }
 .icon { width: 44px; height: 44px; padding: 11px; border-radius: 50%; }
 #open { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 12px; border-radius: 22px; font-variant-numeric: tabular-nums; }
@@ -72,7 +73,8 @@ svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColo
 }
 @media (max-width: 460px) {
   #shelf { grid-template-columns: 1fr 1fr; }
-  #prize { max-width: calc(100vw - 180px); }
+  #prize { max-width: calc(100vw - 164px); }
+  #name { font-size: 21px; }
   [data-mode="act"] #count { display: none; }
   [data-mode="act"] #open { padding: 0 11px; }
 }
