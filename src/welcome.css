@@ -1,0 +1,27 @@
+/* The first page: a question in the dark, beside a small light. */
+#welcome { position: fixed; inset: 0; z-index: 6; overflow: hidden auto; scrollbar-width: none; background: #000; color: #fff6e6; font: italic 500 clamp(22px, 1.6vmin + 15px, 28px)/1.3 "Cormorant Garamond", Georgia, serif; text-align: center; transition: opacity 1.6s ease; }
+#welcome::before { content: ""; position: absolute; inset: 0; opacity: .55; transition: opacity 1.4s ease; background:
+  radial-gradient(1.2px 1.2px at 12% 18%, #fff, #0000), radial-gradient(1px 1px at 27% 9%, #cfd8ff, #0000), radial-gradient(1px 1px at 41% 21%, #fff, #0000), radial-gradient(1.4px 1.4px at 63% 12%, #ffe9c4, #0000), radial-gradient(1px 1px at 78% 24%, #fff, #0000), radial-gradient(1.2px 1.2px at 91% 11%, #cfd8ff, #0000),
+  radial-gradient(1px 1px at 8% 47%, #fff9, #0000), radial-gradient(1.2px 1.2px at 88% 52%, #ffe9c4, #0000), radial-gradient(1px 1px at 17% 73%, #fff9, #0000), radial-gradient(1px 1px at 82% 79%, #cfd8ff, #0000), radial-gradient(1.1px 1.1px at 33% 91%, #fff9, #0000), radial-gradient(1px 1px at 69% 94%, #ffe9c4, #0000); }
+#question { position: absolute; left: 0; right: 0; top: 47%; box-sizing: border-box; padding: 0 24px calc(16px + env(safe-area-inset-bottom)); transition: opacity .9s ease, visibility 0s; }
+#welcome h1 { font: inherit; font-size: clamp(34px, 5.4vmin + 14px, 60px); line-height: 1.12; text-wrap: balance; }
+#answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: clamp(26px, 4.6vh, 44px) auto clamp(20px, 3.4vh, 32px); max-width: 640px; }
+#answers button { flex: 1 1 270px; max-width: 310px; min-height: 58px; padding: 6px 20px 9px; border-radius: 29px; box-shadow: inset 0 0 0 1.5px #ffd9a08c; background: #ffd9a012; transition: background .3s, box-shadow .3s; }
+#answers button:active { background: #ffd9a040; }
+#note { min-height: 1.3em; color: #e9dcc6; font-size: .86em; text-wrap: balance; }
+/* The small light. When the story is chosen everything else fades, and it moves to where the film begins with it. */
+.ember { width: 120px; height: 120px; padding: 0; border-radius: 50%; background: radial-gradient(closest-side, #fff4da, #ffd58a 7%, #e6983c80 16%, #b4641f40 38%, #7a3d1000 100%); animation: breathe 5.5s ease-in-out infinite; }
+#welcome .ember { position: absolute; left: 50%; top: 50%; margin: -60px 0 0 -60px; translate: 0 -19vh; transition: translate 2.6s cubic-bezier(.4, 0, .2, 1); }
+@keyframes breathe { 50% { scale: 1.16; opacity: .82; } }
+#welcome.chosen :is(#question) { opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
+#welcome.chosen::before { opacity: 0; }
+#welcome.chosen .ember { translate: 0 0; }
+#moment { position: absolute; left: 24px; right: 24px; top: 66%; opacity: 0; visibility: hidden; transition: opacity 1.5s ease; }
+#welcome.waiting #moment { opacity: .85; visibility: visible; }
+#welcome.lifted, #ending.lifted { opacity: 0; pointer-events: none; }
+@media (hover: hover) { #answers button:hover { background: #ffd9a02b; box-shadow: inset 0 0 0 1.5px #ffd9a0; } }
+@media (max-height: 620px) { #question { top: 38%; } #welcome .ember { translate: 0 -28vh; } }
+@media (max-height: 460px) { #question { top: 34%; } #answers { margin: 16px auto 12px; gap: 10px; } #welcome .ember { translate: 0 -33vh; } }
+/* Nothing of the teddy shows before it is his turn. */
+:is([data-mode="welcome"], [data-mode="story"]) > :is(#scene, #veil, #controls) { display: none; }
+[data-mode="start"] > #welcome:not(.lifted) { display: none; }

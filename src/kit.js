@@ -9,6 +9,20 @@ import atlasUrl from "./atlas.webp";
 
 export const LANGUAGES = atlas.phrases.length;
 export const mix = (a, b, t) => a + (b - a) * t;
+/** Finds out how many seconds may pass between two pictures before a device counts as too slow. To save power some phones show only 30 pictures
+ *  a second, whatever there is to draw: that must not be taken for weakness. */
+export const patience = () => new Promise(done => {
+  const gaps = [];
+  let last = null;
+  const tick = now => {
+    if (last !== null) gaps.push(now - last);
+    last = now;
+    if (gaps.length < 16) requestAnimationFrame(tick);
+    else done(Math.max(0.027, (gaps.sort((a, b) => a - b)[3] / 1000) * 1.45));
+  };
+  requestAnimationFrame(tick);
+  setTimeout(() => done(0.027), 4000);
+});
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 /** "#rrggbb" as the linear light values shaders work with. */

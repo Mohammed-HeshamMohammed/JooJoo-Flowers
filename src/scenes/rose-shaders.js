@@ -209,7 +209,7 @@ const solidFragment = /* glsl */ `
       float rim = smoothstep(.93, 1., max(v * smoothstep(.1, .5, u), (u - .9) * 10. * .99));
       c += vec3(.4, .008, .01) * edge * .22 + vec3(.6, .02, .02) * rim * .3 * shade;
     } else {
-      if (vWhat.x == 1. && v > 1.02 - .13 * fract(u * 13.)) discard;
+      if (abs(vWhat.x - 1.) < .5 && v > 1.02 - .13 * fract(u * 13.)) discard;
       c = mix(vec3(.002, .018, .006), vec3(.008, .05, .018), u) * shade + vec3(.05, .2, .08) * edge * .25;
       if (vWhat.x < 2.5) c += vec3(.05, .22, .08) * smoothstep(.05, .0, v) * .5;
     }
