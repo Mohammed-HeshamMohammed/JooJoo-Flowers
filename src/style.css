@@ -1,18 +1,80 @@
-html, body { margin: 0; height: 100%; background: #050203; overflow: hidden; }
-body { color: #f3c9c2; font: italic 400 17px/1.4 Lora, Georgia, serif; }
+:root { --ink: #fff; --plum: #4b3557; --night: #1b1626; --tier: #ffc94d; }
+html, body { margin: 0; height: 100%; background: var(--night); overflow: hidden; }
+body { color: var(--ink); font: 500 17px/1.35 "Fredoka Variable", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, p, ul { margin: 0; padding: 0; font: inherit; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffd76b; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
 #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #scene:active { cursor: grabbing; }
-#line {
-  position: fixed; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); margin: 0 72px; text-align: center;
-  pointer-events: none; opacity: 0; transition: opacity 1.6s ease; text-shadow: 0 0 12px #050203, 0 0 4px #050203;
+[data-mode="home"] #scene, [data-mode="pull"] #scene { cursor: default; }
+[data-mode="home"] #scene.over { cursor: pointer; }
+#veil { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.1s ease-out; background: var(--tier); }
+#veil.on { opacity: 1; transition: opacity 0.4s ease-in; }
+[data-mode="start"] #veil { background: #d8cbee url(./teddy.svg) center / 88px no-repeat; animation: wait 1.1s ease-in-out infinite alternate; }
+@keyframes wait { to { background-size: 98px; } }
+
+/* Shown only in their own part of the story. */
+#press, #back, #prize, #line, #pause, #replay { opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s; }
+[data-mode="home"] #press, [data-mode="act"] :is(#back, #prize, #pause, #replay), [data-mode="act"].open #line { opacity: 1; visibility: visible; transition: opacity 0.5s, visibility 0s, translate 0.1s, box-shadow 0.1s; }
+[data-mode="act"].open #line { transition-duration: 1.6s, 0s; }
+[data-mode="start"] #controls { visibility: hidden; }
+[data-mode="pull"] #controls { opacity: 0; visibility: hidden; }
+
+#press, #back {
+  position: fixed; left: 50%; translate: -50% 0; bottom: calc(24px + env(safe-area-inset-bottom));
+  min-height: 52px; padding: 0 28px; border-radius: 26px; white-space: nowrap;
 }
-.open #line { opacity: 0.9; }
-#controls { position: fixed; right: calc(10px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); display: flex; }
-button { width: 44px; height: 44px; padding: 11px; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.55; cursor: pointer; transition: opacity 0.2s, background 0.2s; }
-button:hover, button:focus-visible { opacity: 1; background: #3a0b10; }
-button:focus-visible { outline: 2px solid #ff8a80; outline-offset: -2px; }
-svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#press { background: #fff; color: var(--plum); font-size: 20px; font-weight: 600; box-shadow: 0 5px 0 #c9bbe6, 0 12px 26px #4b355766; }
+#press:active { translate: -50% 4px; box-shadow: 0 1px 0 #c9bbe6, 0 6px 14px #4b355766; }
+#back { min-height: 46px; background: #1b1626b3; }
+.open #back { background: #fff; color: var(--plum); }
+
+#prize { position: fixed; left: calc(18px + env(safe-area-inset-left)); top: calc(16px + env(safe-area-inset-top)); text-shadow: 0 1px 10px #000a; }
+#tier { color: var(--tier); font-size: 15px; }
+#name { font-size: 24px; font-weight: 600; line-height: 1.15; }
+/* The scene behind it can be as bright as a sunflower or a moon: it stands on a soft shadow. */
+#line {
+  position: fixed; inset: auto 0 calc(66px + env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100vw - 100px); margin: auto; padding: 24px 50px; text-align: center; pointer-events: none;
+  font: italic 400 20px/1.4 Lora, Georgia, serif; text-shadow: 0 0 5px var(--night), 0 0 12px var(--night);
+  background: radial-gradient(closest-side, #1b1626cc, #1b162699 55%, #1b162600);
+}
+
+/* Its own dark ground: the teddy's room is bright. */
+#controls { position: fixed; right: calc(12px + env(safe-area-inset-right)); top: calc(12px + env(safe-area-inset-top)); display: flex; align-items: center; border-radius: 22px; background: #4b3557d9; transition: opacity 0.4s, visibility 0.4s; }
+[data-mode="act"] #controls { background: #1b1626a6; }
+[data-mode="home"] :is(#pause, #replay) { display: none; }
+.icon { width: 44px; height: 44px; padding: 11px; border-radius: 50%; }
+#open { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px 0 12px; border-radius: 22px; font-variant-numeric: tabular-nums; }
 .when-paused, .paused .when-playing { display: none; }
 .paused .when-paused { display: inline; }
+
+#album { box-sizing: border-box; width: min(720px, 100vw - 24px); max-height: min(760px, 100dvh - 24px); padding: 0; border: 0; border-radius: 26px; background: #2c2340; color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+#album::backdrop { background: #1b1626b3; }
+#album header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 10px 22px; background: #2c2340; }
+#album h2 { font-size: 24px; font-weight: 600; }
+#shelf { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; padding: 4px 18px 20px; }
+.card { display: grid; align-content: start; width: 100%; height: 100%; padding: 0; border-radius: 18px; overflow: hidden; text-align: left; background: #3b3054; }
+.card:disabled { cursor: default; color: #cbbfe4; }
+.card .picture { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #221b33 center / cover; }
+.card .picture svg { width: 46px; height: 46px; color: var(--tier); stroke-width: 1.4; }
+.card .text { display: block; padding: 9px 12px 11px; line-height: 1.25; }
+.card small { display: block; color: var(--tier); font-size: 14px; }
+
 #unsupported { position: fixed; inset: 0; margin: auto; width: min(420px, 100% - 48px); height: fit-content; text-align: center; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (hover: hover) {
+  .icon:hover, #open:hover { background: #fff2; }
+  .card:not(:disabled):hover { background: #4d4069; }
+  body:not(.open) #back:hover { background: #1b1626; }
+}
+@media (max-width: 460px) {
+  #shelf { grid-template-columns: 1fr 1fr; }
+  #prize { max-width: calc(100vw - 180px); }
+  [data-mode="act"] #count { display: none; }
+  [data-mode="act"] #open { padding: 0 11px; }
+}
+@media (max-height: 460px) { #line { bottom: calc(52px + env(safe-area-inset-bottom)); } #press, #back { bottom: calc(14px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; animation: none !important; } }

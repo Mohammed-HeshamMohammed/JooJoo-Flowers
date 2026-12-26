@@ -1,4 +1,5 @@
-import { GROW } from "./rose.js";
+/** The stem grows between these seconds (sine in and out). */
+export const GROW = [0.4, 6.2];
 
 const f = n => n.toFixed(4);
 
@@ -264,59 +265,4 @@ export const stem = {
       gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.);
     }`,
   fragment: solidFragment,
-};
-
-/** Slow embers in the air. */
-export const embers = {
-  vertex: /* glsl */ `
-    precision highp float;
-    in float aSeed;
-    uniform float uTime, uT, uPixels;
-    out float vA;
-    void main() {
-      vec3 p = position;
-      p.y = mod(p.y + uTime * (.04 + .1 * aSeed), 9.);
-      p.x += sin(uTime * .2 + aSeed * 50.) * .4;
-      p.z += cos(uTime * .17 + aSeed * 31.) * .4;
-      vec4 m = viewMatrix * vec4(p, 1.);
-      vA = (.3 + .7 * pow(.5 + .5 * sin(uTime * (.6 + aSeed) + aSeed * 90.), 3.)) * smoothstep(0., 3., uT) * smoothstep(0., .8, p.y) * smoothstep(9., 7., p.y);
-      gl_PointSize = min(9., (.012 + .022 * aSeed) * uPixels / max(1., -m.z));
-      gl_Position = projectionMatrix * m;
-    }`,
-  fragment: /* glsl */ `
-    precision highp float;
-    in float vA;
-    out vec4 color;
-    void main() {
-      float d = length(gl_PointCoord - .5);
-      color = vec4(vec3(1., .22, .12) * smoothstep(.5, 0., d) * vA * .55, 0.);
-    }`,
-};
-
-/** Behind everything: almost black, with a dull red glow around the flower. */
-export const backdrop = {
-  vertex: /* glsl */ `out vec2 vP; void main() { vP = position.xy; gl_Position = vec4(position.xy, 1., 1.); }`,
-  fragment: /* glsl */ `
-    precision highp float;
-    in vec2 vP;
-    out vec4 color;
-    uniform float uT, uAspect;
-    void main() {
-      float d = length(vP * vec2(max(.7, uAspect * .75), 1.) - vec2(0., .18));
-      vec3 c = vec3(.0022, .0009, .0014) + vec3(.012, .0006, .0016) * exp(-d * d * 1.7) * smoothstep(1., 11., uT);
-      color = vec4(c, 1.);
-    }`,
-};
-
-/** Last of all, a trace of noise, so the dark red fades smoothly instead of in visible steps. */
-export const grain = {
-  uniforms: { tDiffuse: { value: null } },
-  vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
-  fragmentShader: /* glsl */ `
-    uniform sampler2D tDiffuse;
-    varying vec2 vUv;
-    float noise(vec2 p) { vec3 q = fract(p.xyx * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-    void main() {
-      gl_FragColor = texture2D(tDiffuse, vUv) + (noise(gl_FragCoord.xy) + noise(gl_FragCoord.yx + 71.) - 1.) / 255.;
-    }`,
 };

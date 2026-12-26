@@ -5,6 +5,6 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 export default defineConfig({
   base: "./",
-  build: { chunkSizeWarningLimit: 700 },
+  build: { chunkSizeWarningLimit: 900 },
   plugins: [{ name: "site-url", transformIndexHtml: html => html.replaceAll("%SITE_URL%", host ? `https://${host}` : "") }],
 });

@@ -1,9 +1,9 @@
 {
-  "name": "rose-atlas",
+  "name": "tools",
   "private": true,
   "type": "module",
-  "description": "Draws phrases.json into ../src/atlas.webp. Only needed when a phrase changes; the site does not install it.",
-  "scripts": { "bake": "node bake.mjs" },
+  "description": "Draws the phrases and the pictures that the site shows. Only needed when a phrase or a scene changes; the site does not install it.",
+  "scripts": { "bake": "node bake.mjs", "pictures": "node pictures.mjs" },
   "dependencies": {
     "@fontsource/lora": "6.0.0",
     "@fontsource/noto-serif": "6.0.0",
