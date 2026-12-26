@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For JooJoo</title>
+<meta name="description" content="A garden that grows for you.">
+<meta name="theme-color" content="#5db8e0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="garden" role="img" aria-label="A meadow of flowers growing and swaying in the wind"></canvas>
+<header id="words">
+  <h1><span id="intro"></span> <span id="name" role="text"></span></h1>
+  <p id="message"></p>
+</header>
+<div id="controls">
+  <p id="hint">Tap anywhere to plant a flower. Swipe to make wind.</p>
+  <button id="plant" type="button">Plant a flower</button>
+  <button id="again" type="button">Grow it again</button>
+</div>
+<script type="module" src="garden.js"></script>
+</body>
+</html>
