@@ -1,4 +1,4 @@
-// What is in the capsules. To change a name or the line under a scene, change it here.
+// What is in the capsules. To change a name or the line under a scene, change it here. `seen` tells a blind visitor what the scene shows.
 import aurora from "./scenes/aurora.js";
 import bear from "./scenes/bear.js";
 import butterflies from "./scenes/butterflies.js";
@@ -6,11 +6,11 @@ import cherry from "./scenes/cherry.js";
 import dandelion from "./scenes/dandelion.js";
 import fireworks from "./scenes/fireworks.js";
 import galaxy from "./scenes/galaxy.js";
+import garden from "./scenes/garden.js";
 import heart from "./scenes/heart.js";
 import jellyfish from "./scenes/jellyfish.js";
 import lanterns from "./scenes/lanterns.js";
 import rose from "./scenes/rose.js";
-import sunflowers from "./scenes/sunflowers.js";
 import { LANGUAGES } from "./kit.js";
 
 /** `odds`: how likely one prize of this kind is, compared with the others still in the machine. */
@@ -23,7 +23,7 @@ export const TIERS = {
 
 export const PRIZES = [
   { id: "lanterns", tier: "common", name: "Sky lanterns", line: "An “I love you” on every lantern", make: lanterns },
-  { id: "sunflowers", tier: "common", name: "Sunflowers", line: "They turn to you, not to the sun", make: sunflowers },
+  { id: "garden", tier: "common", name: "Flower field", line: "The roses came together for you", seen: "a path through a field of roses, lilies and dandelions, up to a heart of roses", make: garden },
   { id: "butterflies", tier: "common", name: "Butterflies", line: "You give me these", make: butterflies },
   { id: "dandelion", tier: "common", name: "Dandelion", line: "Every seed carries an “I love you”", make: dandelion },
   { id: "cherry", tier: "common", name: "Cherry blossom", line: "In bloom all year, for you", make: cherry },

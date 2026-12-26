@@ -36,7 +36,7 @@ svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColo
 #prize { position: fixed; left: calc(18px + env(safe-area-inset-left)); top: calc(16px + env(safe-area-inset-top)); text-shadow: 0 1px 10px #000a; }
 #tier { color: var(--tier); font-size: 15px; }
 #name { font-size: 24px; font-weight: 600; line-height: 1.15; }
-/* The scene behind it can be as bright as a sunflower or a moon: it stands on a soft shadow. */
+/* The scene behind it can be as bright as a sunset or a moon: it stands on a soft shadow. */
 #line {
   position: fixed; inset: auto 0 calc(66px + env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100vw - 100px); margin: auto; padding: 24px 50px; text-align: center; pointer-events: none;
   font: italic 400 20px/1.4 Lora, Georgia, serif; text-shadow: 0 0 5px var(--night), 0 0 12px var(--night);

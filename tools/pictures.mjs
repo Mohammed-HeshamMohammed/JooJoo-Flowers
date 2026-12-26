@@ -13,7 +13,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const root = fileURLToPath(new URL("..", import.meta.url));
 
 // The moment of each scene that is shown. All others: their last one.
-const MOMENTS = { sunflowers: 11.6, lanterns: 17, jellyfish: 14, bear: 17 };
+const MOMENTS = { lanterns: 17, jellyfish: 14, bear: 17 };
 
 const server = await createServer({ root, server: { port: 5399, watch: null }, logLevel: "warn" });
 await server.listen();

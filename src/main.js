@@ -98,7 +98,7 @@ async function start() {
     $("tier").textContent = TIERS[won.tier].name;
     $("name").textContent = won.name;
     $("line").textContent = won.line;
-    canvas.setAttribute("aria-label", `${won.name}, made of the words “I love you” in many languages.`);
+    canvas.setAttribute("aria-label", `${won.name}: ${won.seen ?? "made of the words “I love you” in many languages"}.`);
     $("veil").classList.remove("on");
     mode("act");
     drawAlbum();
@@ -203,10 +203,10 @@ async function start() {
   resize();
 
   const film = () => {
-    const [, y, z, far, side, up, narrow] = shotAt(act.shots, clock);
+    const [, y, z, far, side, up, narrow, x = 0] = shotAt(act.shots, clock);
     const back = far * (1 + narrow * (1 / Math.min(1, camera.aspect * 1.05) - 1)), a = (side * Math.PI) / 180, e = (up * Math.PI) / 180;
-    controls.target.set(0, y, z);
-    camera.position.set(Math.sin(a) * Math.cos(e) * back, y + Math.sin(e) * back, z + Math.cos(a) * Math.cos(e) * back);
+    controls.target.set(x, y, z);
+    camera.position.set(x + Math.sin(a) * Math.cos(e) * back, y + Math.sin(e) * back, z + Math.cos(a) * Math.cos(e) * back);
     camera.lookAt(controls.target);
   };
   let before = 0, slow = 0, frames = 0;

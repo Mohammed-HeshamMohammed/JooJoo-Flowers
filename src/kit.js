@@ -128,8 +128,6 @@ const SHAPES = {
   star: "p *= mat2(cos(vTurn), sin(vTurn), -sin(vTurn), cos(vTurn)); float a = abs(fract(atan(p.x, p.y) / 1.25664 + .5) - .5) * 1.25664; m = smoothstep(.05, -.05, length(p) - .2348 / (.42 * sin(.62832 - a) + .951 * sin(a)));",
 };
 
-SHAPES.sunflower = "float r = length(p); m = smoothstep(.10, -.04, r - .74 - .22 * cos(atan(p.y, p.x) * 13. + vTurn)); c *= mix(vec3(.16, .07, .04), vec3(.8 + .4 * r), smoothstep(.34, .42, r));";
-
 const strip = new PlaneGeometry(1, 1, 8, 1).translate(0.5, 0, 0);
 
 export function instanced(base, count, attributes) {
@@ -143,7 +141,7 @@ export function instanced(base, count, attributes) {
 
 /**
  * One scene. `shots` is the camera's path, in seconds: where it looks (height and depth), from how far, from which side and how high
- * (degrees), and how much further back it goes on a narrow screen. `bloom` is the glow close by and far away.
+ * (degrees), how much further back it goes on a narrow screen and, if not the middle, how far to the side it looks. `bloom` is the glow close by and far away.
  */
 export class Act {
   constructor(stage, look = {}) {
@@ -250,7 +248,7 @@ export class Act {
 
   /**
    * Points of light. `data` holds 4 numbers a point (aA), and optionally 4 more (aB). In GLSL: void place(out vec3 P, out vec3 C, out
-   * float S), S being the size. shape: dot, heart, star or sunflower. cover: 1 hides what is behind, 0 only adds light.
+   * float S), S being the size. shape: dot, heart or star. cover: 1 hides what is behind, 0 only adds light.
    */
   points(data, place, { more, uniforms = {}, order = 3, shape = "dot", cover = 0, help = "", options = {} } = {}) {
     const g = new BufferGeometry(), n = data.length / 4;
