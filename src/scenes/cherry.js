@@ -1,6 +1,6 @@
 // A cherry tree grows in front of a huge moon, bursts into bloom, and never stops letting its petals go.
 import { BufferAttribute, BufferGeometry, Mesh, PlaneGeometry, Vector3 } from "three";
-import { Act, HELP, instanced, random, smooth, wide, writer } from "../kit.js";
+import { Act, HELP, instanced, random, wide, writer } from "../kit.js";
 
 const LIGHT = /* glsl */ `const vec3 MOON = normalize(vec3(-.42, .34, -1.));`;
 

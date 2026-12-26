@@ -1,7 +1,7 @@
 // A walk along a narrow path through a field full of roses, dandelions and lilies. Petals lie on the path, more and more of them, and
 // where it ends, roses rise out of the field and come together into a heart.
 import { CircleGeometry, Mesh, PlaneGeometry, Sphere, SphereGeometry, Vector3 } from "three";
-import { copies, EDGE, leafMaterial, patch, rose, roseMaterial, ROSES, SHAPE, unit } from "../flowers.js";
+import { copies, EDGE, leafMaterial, looseMaterial, patch, rose, roseMaterial, ROSES, SHAPE, unit } from "../flowers.js";
 import { Act, CURVE, heartLine, HELP, INK, instanced, mix, NOISE, random, smooth } from "../kit.js";
 
 const bend = z => 1.2 * Math.sin(z * 0.38) * smooth(0, 6, z);  // the path: how far to the side it runs. The same formula is in GLSL
@@ -517,36 +517,9 @@ export default stage => {
   for (let i = 0; i < 1500; i++) { const z = 1.0 + 15.9 * rnd() ** 2; loose.push([[bend(z) + (rnd() + rnd() - 1) * (broad(z) + 0.08), 0.012 + 0.014 * rnd(), z, 0.062 + 0.026 * rnd()], [rnd() * 6.283, rnd() < 0.75 ? 0 : 1, 0, rnd()]]); }
   for (let i = 0; i < 170; i++) loose.push([[(rnd() * 2 - 1) * 5, rnd() * 3.4, -2 + rnd() * 17, 0.055 + 0.025 * rnd()], [0, any(3), 1, rnd()]]);
   for (let i = 0; i < 120; i++) { const a = rnd() * 6.283, r = 0.3 + 2.6 * rnd(); loose.push([[Math.cos(a) * r, rnd() * 3.4, Math.sin(a) * r, 0.06 + 0.025 * rnd()], [0, 0, 2, rnd()]]); }
-  act.show(new Mesh(copies(patch(3, 2), loose), act.material(/* glsl */ `
-    ${HELP} ${FIELD}
-    in vec4 aA, aB;
-    out vec2 vAt;
-    out vec3 vN, vP;
-    out vec2 vWhat;
-    void main() {
-      float u = position.x - .5, v = position.y * .5, s = aB.w, t = uTime * (.35 + .3 * s), size = aA.w;
-      vec3 q = vec3(u, (u * u + v * v) * .7, v), n = normalize(vec3(-1.4 * u, 1., -1.4 * v)), at = aA.xyz;
-      if (aB.z < .5) { q.xy = rot(.3 * (s - .5)) * q.xy; q.xz = rot(aB.x) * q.xz; n.xz = rot(aB.x) * n.xz; }
-      else {
-        at.y = mod(aA.y - t * .5, 3.4);
-        size *= smoothstep(0., .25, at.y) * smoothstep(3.4, 3., at.y) * (aB.z > 1.5 ? smoothstep(13., 15., uT) : 1.) * smoothstep(.9, 1.9, distance(at, cameraPosition));
-        at += vec3(sin(t * 1.9 + s * 40.), 0., cos(t * 1.5 + s * 70.)) * .35;
-        mat2 a = rot(t * 2.2 + s * 50.), b = rot(t * 1.7 + s * 31.);
-        q.xy = a * q.xy; n.xy = a * n.xy; q.yz = b * q.yz; n.yz = b * n.yz;
-      }
-      vP = at + q * size; vN = n; vAt = vec2(position.x, position.y); vWhat = vec2(aB.y, s);
-      gl_Position = size < .002 ? vec4(2., 2., 2., 1.) : projectionMatrix * viewMatrix * vec4(vP, 1.);
-    }`, /* glsl */ `
-    ${HELP} ${LIGHT} ${EDGE} ${ROSES}
-    in vec2 vAt, vWhat;
-    in vec3 vN, vP;
-    out vec4 color;
-    void main() {
-      float cover = inside(roseRim(vAt.x) - abs(vAt.y));
-      if (cover < .06) discard;
-      int i = int(vWhat.x + .5);
-      color = vec4(lit(mix(DEEP[i], PALE[i], .35 + .65 * vAt.x) * (.8 + .4 * vWhat.y), normalize(vN), vP, .8), cover);
-    }`, { alphaToCoverage: true })), 1);
+  act.show(new Mesh(copies(patch(3, 2), loose), looseMaterial(act, { ...field, fall: /* glsl */ `
+    at.y = mod(aA.y - t * .5, 3.4);
+    size *= smoothstep(0., .25, at.y) * smoothstep(3.4, 3., at.y) * (aB.z > 1.5 ? smoothstep(13., 15., uT) : 1.) * smoothstep(.9, 1.9, distance(at, cameraPosition));` })), 1);
 
   // ---- a few butterflies ----
   const wings = [];

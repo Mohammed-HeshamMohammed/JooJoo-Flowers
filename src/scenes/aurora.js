@@ -1,6 +1,6 @@
 // A winter night. Two people sit by their tent on an island in a lake, and above them hang curtains of light, woven from phrases.
 import { AdditiveBlending, BufferAttribute, BufferGeometry, LatheGeometry, Mesh, PlaneGeometry, SphereGeometry, Vector2 } from "three";
-import { Act, HELP, instanced, NOISE, random, wide, writer } from "../kit.js";
+import { Act, HELP, instanced, NOISE, random, writer } from "../kit.js";
 
 const HIGH = 6.4, FOLDS = 3;
 

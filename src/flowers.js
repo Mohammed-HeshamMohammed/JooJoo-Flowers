@@ -86,12 +86,12 @@ export const roseMaterial = (act, { place, help, light, uniforms }) => act.mater
   }`, { alphaToCoverage: true }, uniforms);
 
 /**
- * What leaves are drawn with: [[where, length], [which way, how far it rolls], [kind, width, random, a number for `place`]]. Kinds: 0 of a rose, 1 of a dandelion,
- * 2 of a lily. `place` may change at, D (which way) and L (length); `help` and `light` as for roses.
+ * What leaves are drawn with: [[where, length], [which way, how far it rolls], [kind, width, random, a number for `place`], …]. Kinds: 0 of a rose, 1 of a dandelion,
+ * 2 of a lily, 3 eucalyptus. `place` may change at, D (which way) and L (length); `help` and `light` as for roses.
  */
 export const leafMaterial = (act, { place = "", help, light, uniforms }) => act.material(/* glsl */ `
   ${HELP} ${help}
-  in vec4 aA, aB, aC;
+  in vec4 aA, aB, aC, aD;
   out vec2 vAt;
   out vec3 vN, vP, vWhat;
   void main() {
@@ -111,12 +111,47 @@ export const leafMaterial = (act, { place = "", help, light, uniforms }) => act.
     float u = vAt.x, v = abs(vAt.y), w, kind = vWhat.x;
     if (kind < .5) w = pow(max(0., sin(3.14159 * pow(u, .78))), .8) * (.95 - .09 * fract(u * 11.));
     else if (kind < 1.5) w = pow(max(0., sin(3.14159 * pow(u, 1.6))), .7) * (.35 + .65 * fract(1. - u * 5.5));
-    else w = pow(max(0., sin(3.14159 * pow(u, .6))), .7);
+    else if (kind < 2.5) w = pow(max(0., sin(3.14159 * pow(u, .6))), .7);
+    else w = pow(max(0., sin(3.14159 * pow(u, .9))), .55);
     float cover = inside(w - v);
     if (cover < .06) discard;
     vec3 c = mix(vec3(.030, .085, .022), vec3(.085, .165, .030), vWhat.z) * (kind > .5 ? 1.45 : 1.);
+    if (kind > 2.5) c = mix(vec3(.075, .125, .095), vec3(.150, .215, .165), vWhat.z);
     c = mix(c, c * 1.9 + .02, smoothstep(.07, .02, v) * .6 + (kind < .5 ? smoothstep(.10, .03, abs(fract(u * 6. - v * 1.6) - .5)) * .18 : 0.));
     vec3 N = normalize(vN), V = normalize(cameraPosition - vP);
     if (dot(N, V) < 0.) N = -N;
     color = vec4(lit(c, N, vP, 2.4) + vec3(.55, .42, .36) * pow(max(0., dot(N, normalize(V + normalize(vec3(-.2, 1., -.5))))), 26.) * .20, cover);
+  }`, { alphaToCoverage: true }, uniforms);
+
+/**
+ * What loose petals are drawn with, on patch(3, 2): [[where, size], [turned by, colour, 0 for one that lies and more for one that falls, random]].
+ * `fall` is GLSL that may change at and size of a falling one, t being its own time; `help` and `light` as for roses.
+ */
+export const looseMaterial = (act, { fall, help, light, uniforms }) => act.material(/* glsl */ `
+  ${HELP} ${help}
+  in vec4 aA, aB;
+  out vec2 vAt, vWhat;
+  out vec3 vN, vP;
+  void main() {
+    float u = position.x - .5, v = position.y * .5, s = aB.w, t = uTime * (.35 + .3 * s), size = aA.w;
+    vec3 q = vec3(u, (u * u + v * v) * .7, v), n = normalize(vec3(-1.4 * u, 1., -1.4 * v)), at = aA.xyz;
+    if (aB.z < .5) { q.xy = rot(.3 * (s - .5)) * q.xy; q.xz = rot(aB.x) * q.xz; n.xz = rot(aB.x) * n.xz; }
+    else {
+      ${fall}
+      at += vec3(sin(t * 1.9 + s * 40.), 0., cos(t * 1.5 + s * 70.)) * .35;
+      mat2 a = rot(t * 2.2 + s * 50.), b = rot(t * 1.7 + s * 31.);
+      q.xy = a * q.xy; n.xy = a * n.xy; q.yz = b * q.yz; n.yz = b * n.yz;
+    }
+    vP = at + q * size; vN = n; vAt = position.xy; vWhat = vec2(aB.y, s);
+    gl_Position = size < .002 ? vec4(2., 2., 2., 1.) : projectionMatrix * viewMatrix * vec4(vP, 1.);
+  }`, /* glsl */ `
+  ${HELP} ${light} ${EDGE} ${ROSES}
+  in vec2 vAt, vWhat;
+  in vec3 vN, vP;
+  out vec4 color;
+  void main() {
+    float cover = inside(roseRim(vAt.x) - abs(vAt.y));
+    if (cover < .06) discard;
+    int i = int(vWhat.x + .5);
+    color = vec4(lit(mix(DEEP[i], PALE[i], .35 + .65 * vAt.x) * (.8 + .4 * vWhat.y), normalize(vN), vP, .8), cover);
   }`, { alphaToCoverage: true }, uniforms);
